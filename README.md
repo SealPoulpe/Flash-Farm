@@ -1,7 +1,7 @@
-# Rain Zone
+# Flash Farm
+Save the farm by harvesting crops and fighting off weeds
 
-Simple falling blocks simulator created in React.
-
+<img width="883" height="688" alt="image" src="https://github.com/user-attachments/assets/f73788ca-2825-441d-b548-e7c1cad3ac43" />
 
 ### `npm start`
 
