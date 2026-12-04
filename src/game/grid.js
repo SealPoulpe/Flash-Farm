@@ -1,6 +1,7 @@
 // The board in grid terms (rows and columns). Row/column positions outside
 // the 6x6 field are used for the squares beside it: the shipping box to the
-// left (column -1) and the tool shed to the right (columns 6 and 7).
+// left (column -1), the tool shed to the right (columns 6 and 7) and the
+// power-up squares below (row 6).
 
 import { TOOLS } from "./tools";
 
@@ -43,8 +44,13 @@ export const isShed = (row, col) => SHED_ROWS.includes(row) && SHED_COLS.include
 // The tool kept on a shed square, if any.
 export const shedToolAt = (row, col) => (col === SHED_COLS[1] ? SHED_TOOLS[row] : undefined);
 
+// The power-up squares: a row below the field, one under each column.
+export const POWER_UP_ROW = GRID_SIZE;
+export const POWER_UP_COLS = Array.from({ length: GRID_SIZE }, (_, i) => i);
+export const isPowerUpSquare = (row, col) => row === POWER_UP_ROW && POWER_UP_COLS.includes(col);
+
 export const isWalkable = (row, col) =>
-  isInGrid(row, col) || isShippingBox(row, col) || isShed(row, col);
+  isInGrid(row, col) || isShippingBox(row, col) || isShed(row, col) || isPowerUpSquare(row, col);
 
 // The player starts just right of the shipping box.
 export const PLAYER_START = { row: SHIPPING_BOX.row, col: SHIPPING_BOX.col + 1 };

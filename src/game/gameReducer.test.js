@@ -77,6 +77,22 @@ describe("moving", () => {
     expect(state.player).toEqual(at(0, 0));
   });
 
+  test("can step down onto the power-up row, along it, and back up", () => {
+    let state = move(emptyState({ player: at(5, 2) }), 1, 0);
+    expect(state.player).toEqual(at(6, 2));
+    state = move(state, 0, 1);
+    expect(state.player).toEqual(at(6, 3));
+    state = move(state, 1, 0); // Nothing below the power-up row
+    expect(state.player).toEqual(at(6, 3));
+    state = up(state);
+    expect(state.player).toEqual(at(5, 3));
+  });
+
+  test("the power-up row stops at the field's edges", () => {
+    const state = move(emptyState({ player: at(6, 0) }), 0, -1);
+    expect(state.player).toEqual(at(6, 0, true));
+  });
+
   test("squares beside the field are never blocked by field cells", () => {
     // (5, -1) would be cell 29 if computed as row * 6 + col.
     const state = move(emptyState({ trunks: [{ cell: 29, hits: 0 }] }), 0, -1);

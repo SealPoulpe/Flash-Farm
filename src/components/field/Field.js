@@ -5,6 +5,7 @@ import { largeWeedCells, vineDirections } from "../../game/vines";
 import { DeliveryPopup } from "../hud/DeliveryPopup";
 import { GoldTotal } from "../hud/GoldTotal";
 import { Player } from "../player/Player";
+import { PowerUpRow } from "../stations/PowerUpRow";
 import { Shed } from "../stations/Shed";
 import { ShippingBox } from "../stations/ShippingBox";
 import { SHIPPING_MAN_WIDTH, ShippingMan } from "../stations/ShippingMan";
@@ -112,6 +113,7 @@ export const Field = ({ game, left, top }) => {
       <GoldTotal gold={game.gold} />
       <ShippingMan x={SHIPPING_MAN_X} bottom={SHIPPING_MAN_BOTTOM} />
       <Shed heldTool={heldTool} axeCracked={axeLogs > 0} />
+      <PowerUpRow />
       <DeliveryPopup delivery={game.delivery} />
       <Player
         {...squareCenter(player.row, player.col)}

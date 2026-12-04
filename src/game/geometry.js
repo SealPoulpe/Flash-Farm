@@ -14,9 +14,10 @@ export const FIELD_SIZE = 2 * GRID_PAD + GRID_SIZE * CELL + (GRID_SIZE - 1) * GR
 // from the inside of the field's border.
 export const cellCenter = (index) => GRID_PAD + index * CELL_STEP + CELL / 2;
 
-// Squares beside the field sit one gap outside its border.
+// Squares beside and below the field sit one gap outside its border.
 const LEFT_SIDE_X = -(FIELD_BORDER + GRID_GAP + CELL / 2);
 const RIGHT_SIDE_X = FIELD_SIZE + FIELD_BORDER + GRID_GAP + CELL / 2;
+const BELOW_Y = FIELD_SIZE + FIELD_BORDER + GRID_GAP + CELL / 2;
 
 const columnX = (col) => {
   if (col < 0) return LEFT_SIDE_X;
@@ -24,5 +25,8 @@ const columnX = (col) => {
   return cellCenter(col);
 };
 
-// Pixel centre of any square, including the ones beside the field.
-export const squareCenter = (row, col) => ({ x: columnX(col), y: cellCenter(row) });
+const rowY = (row) =>
+  row >= GRID_SIZE ? BELOW_Y + (row - GRID_SIZE) * CELL_STEP : cellCenter(row);
+
+// Pixel centre of any square, including the ones beside and below the field.
+export const squareCenter = (row, col) => ({ x: columnX(col), y: rowY(row) });
