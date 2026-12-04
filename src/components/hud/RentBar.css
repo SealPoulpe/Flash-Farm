@@ -1,0 +1,30 @@
+/* "Rent is due:" and its bar, above the field (position set inline). */
+.rent {
+  position: absolute;
+  top: 0;
+  line-height: 0;
+  text-align: left;
+}
+
+/* Pixel-style bar: a grey stone frame with a chunky gold fill. */
+.rent-bar {
+  box-sizing: border-box;
+  border: 3px solid;
+  border-color: #b8b8b8 #707070 #4a4a4a #8f8f8f;
+  background-color: #1e2228;
+}
+
+/* Fills once over the rent period (duration and steps set inline). */
+.rent-bar-fill {
+  height: 100%;
+  width: 0;
+  background-color: #e0a030;
+  animation-name: rent-fill;
+  animation-fill-mode: forwards;
+}
+
+@keyframes rent-fill {
+  to {
+    width: 100%;
+  }
+}

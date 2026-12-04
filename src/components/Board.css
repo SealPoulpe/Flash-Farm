@@ -1,0 +1,12 @@
+/* Holds the scaled board; sized to the board's on-screen (scaled) size. */
+.board-fit {
+  position: relative;
+}
+
+/* The board at full size, scaled down from its top-left corner. */
+.board {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+}

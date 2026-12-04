@@ -1,0 +1,39 @@
+/* Shows the gold earned by a delivery, above the shipping box. Its
+   bottom-right corner is anchored at the position set inline. Pops in, holds,
+   then floats up and fades; stays invisible afterwards. */
+.delivery-popup {
+  position: absolute;
+  z-index: 2;
+  padding: 6px 8px;
+  line-height: 0;
+  white-space: nowrap;
+  background-color: #1e2228;
+  border: 3px solid;
+  border-color: #ffe680 #c79a00 #8a6a00 #e0b400;
+  pointer-events: none;
+  transform-origin: bottom right;
+  opacity: 0;
+  animation: delivery-popup 2.2s ease-out forwards;
+}
+
+@keyframes delivery-popup {
+  0% {
+    opacity: 0;
+    transform: translate(-100%, -100%) scale(0.4);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-100%, -100%) scale(1.1);
+  }
+  20% {
+    transform: translate(-100%, -100%) scale(1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-100%, -100%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-100%, -140%) scale(1);
+  }
+}

@@ -1,0 +1,26 @@
+/* Walkable squares beside the field (shipping box, tool shed), centred on
+   their position, with a bevelled border. */
+.station-square {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  border: 6px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.shipping-box {
+  border-color: #c9935a #8b5a2b #5a3a1c #a67241;
+}
+
+.shed-square {
+  border-color: #b8b8b8 #707070 #4a4a4a #8f8f8f;
+}
+
+/* The buff shipping man beside the shipping box (position set inline). */
+.shipping-man {
+  position: absolute;
+  line-height: 0;
+}

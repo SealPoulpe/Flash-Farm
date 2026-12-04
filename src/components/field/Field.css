@@ -1,0 +1,6 @@
+/* The play field. Its size and position are set inline from Board.js; things
+   beside it (shipping box, shed) are positioned relative to it too. */
+.field {
+  position: absolute;
+  border: 2px solid;
+}

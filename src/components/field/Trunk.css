@@ -1,0 +1,6 @@
+/* A tree trunk, centred in its square. */
+.trunk {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 0;
+}

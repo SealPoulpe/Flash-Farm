@@ -1,0 +1,31 @@
+import { CELL, FIELD_BORDER, FIELD_SIZE, GRID_GAP } from "../game/geometry";
+import { useFitScale } from "../hooks/useFitScale";
+import { FIELD_LEFT_MARGIN, Field } from "./field/Field";
+import { RENT_BAR_HEIGHT, RentBar } from "./hud/RentBar";
+import "./Board.css";
+
+// The whole board: the rent bar above the field, the shipping box and man on
+// its left, and the tool shed on its right.
+const LEFT = FIELD_BORDER + FIELD_LEFT_MARGIN; // The shipping box and man
+const RIGHT = 2 * (GRID_GAP + CELL); // The tool shed
+const FIELD_OUTER_SIZE = FIELD_SIZE + 2 * FIELD_BORDER;
+const WIDTH = LEFT + FIELD_OUTER_SIZE + RIGHT;
+const HEIGHT = RENT_BAR_HEIGHT + FIELD_OUTER_SIZE;
+
+const STATUS_HEIGHT = 60; // Room left below the board for the status line
+
+// Laid out at full size, then scaled to fit the window.
+export const Board = ({ game }) => {
+  const scale = useFitScale(WIDTH, HEIGHT, STATUS_HEIGHT);
+  return (
+    <div className="board-fit" style={{ width: `${WIDTH * scale}px`, height: `${HEIGHT * scale}px` }}>
+      <div
+        className="board"
+        style={{ width: `${WIDTH}px`, height: `${HEIGHT}px`, transform: `scale(${scale})` }}
+      >
+        <RentBar rent={game.rent} left={LEFT} width={FIELD_OUTER_SIZE} />
+        <Field game={game} left={LEFT} top={RENT_BAR_HEIGHT} />
+      </div>
+    </div>
+  );
+};

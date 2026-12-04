@@ -1,0 +1,33 @@
+/* The player, centred on his square, gliding between squares. */
+.player {
+  position: absolute;
+  transform: translate(-50%, -50%) scaleX(var(--facing));
+  transition:
+    left 0.15s linear,
+    top 0.15s linear;
+  line-height: 0;
+  z-index: 1;
+}
+
+/* Sack on the player's back. It's inside .player, so it flips with him;
+   z-index -1 keeps it behind his body. Grows from the corner touching his back. */
+.sack {
+  position: absolute;
+  right: calc(100% - 12px);
+  bottom: 12px;
+  z-index: -1;
+  transform: scale(var(--sack-scale));
+  transform-origin: bottom right;
+  transition: transform 0.2s ease-out;
+}
+
+/* The tool in the player's hand, in front of his body at his leading hand. */
+.held-tool {
+  position: absolute;
+  left: 20px;
+  top: 6px;
+}
+
+.held-tool.flip-x {
+  transform: scaleX(-1);
+}

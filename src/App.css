@@ -2,7 +2,7 @@
   text-align: center;
 }
 
-/*Use default react app header. It looks nice. :)*/
+/* The default Create React App header styling: a dark, centred page. */
 .App-header {
   background-color: #282c34;
   min-height: 100vh;
@@ -12,18 +12,4 @@
   justify-content: center;
   font-size: calc(10px + 2vmin);
   color: white;
-}
-
-.RainZone {
-  width: 500px;
-  height: 500px;
-  border: 2px solid;
-  position: relative;
-}
-
-.block {
-  width: 5px;
-  height: 5px;
-  background-color: white;
-  position: absolute;
 }

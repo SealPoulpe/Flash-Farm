@@ -1,0 +1,34 @@
+/* A yellow seed the player planted with the seed bag. */
+.turnip-seed {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background-color: #ffd800;
+  transform: translate(-50%, -50%);
+}
+
+/* A growing turnip, centred in its square. */
+.turnip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 0;
+}
+
+/* Sparkles around a ripe turnip, twinkling in turn (delays set in Turnip.js). */
+.sparkle {
+  position: absolute;
+  opacity: 0;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}

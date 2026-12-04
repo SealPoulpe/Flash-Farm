@@ -1,0 +1,22 @@
+/* The field's squares, laid over everything that grows. Padding, gap and track
+   counts are set inline from game/geometry.js. */
+.grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  box-sizing: border-box;
+}
+
+/* Bevelled look: lighter green top/left, darker green bottom/right. Only the
+   border is drawn, so whatever grows in the square shows through. */
+.grid-square {
+  background: transparent;
+  border: 6px solid;
+  border-color: #6fdc6f #2e8b2e #1f5f1f #4fbf4f;
+  box-sizing: border-box;
+}
+
+/* Unplantable squares, in the same grey stone as the tool shed. */
+.grid-square.stone {
+  border-color: #b8b8b8 #707070 #4a4a4a #8f8f8f;
+}

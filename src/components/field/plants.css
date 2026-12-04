@@ -1,0 +1,25 @@
+/* A weed seed: a small white block. */
+.weed-seed {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background-color: white;
+  transform: translate(-50%, -50%);
+}
+
+/* A grown plant, centred in its square. Pops up when it reaches a new stage. */
+.plant {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  line-height: 0;
+  animation: grow 0.4s ease-out;
+}
+
+@keyframes grow {
+  from {
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}

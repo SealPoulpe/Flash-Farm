@@ -1,0 +1,85 @@
+/* Vines are drawn pointing right from an anchor on the plant's centre, which
+   is rotated to face the target. Durations and delays are set inline. */
+.vine-anchor {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* A vine between two large weeds: grows out, then a darker copy fades in on
+   top once it meets its partner's vine. */
+.vine {
+  position: absolute;
+  top: 0;
+  transform: translateY(-50%);
+  transform-origin: left center;
+  line-height: 0;
+  animation-name: vine-grow;
+  animation-timing-function: linear;
+}
+
+.vine-connected {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  animation-name: vine-connect;
+  animation-fill-mode: forwards;
+}
+
+@keyframes vine-grow {
+  from {
+    transform: translateY(-50%) scaleX(0);
+  }
+  to {
+    transform: translateY(-50%) scaleX(1);
+  }
+}
+
+@keyframes vine-connect {
+  to {
+    opacity: 1;
+  }
+}
+
+/* An attacking vine: grows out (vine-grow), later shrinks back (vine-retract). */
+.attack-vine {
+  position: absolute;
+  top: 0;
+  transform: translateY(-50%);
+  transform-origin: left center;
+  line-height: 0;
+}
+
+@keyframes vine-retract {
+  from {
+    transform: translateY(-50%) scaleX(1);
+  }
+  to {
+    transform: translateY(-50%) scaleX(0);
+  }
+}
+
+/* The ring wrapped round the target, drawn a pixel at a time. */
+.attack-ring {
+  position: absolute;
+  line-height: 0;
+}
+
+.ring-pixel {
+  opacity: 0;
+  animation: ring-pixel-in 0.15s forwards;
+}
+
+@keyframes ring-pixel-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ring-retract {
+  to {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}

@@ -1,0 +1,40 @@
+/* A shake per axe hit. */
+.chopped {
+  animation: chop 0.25s ease-out;
+}
+
+@keyframes chop {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+/* A row of damage pips under whatever is being chopped. */
+.chop-pips {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 3px;
+}
+
+.chop-pip {
+  width: 8px;
+  height: 4px;
+  background-color: #4a4a4a;
+}
+
+.chop-pip.hit {
+  background-color: #ff5a5a;
+}

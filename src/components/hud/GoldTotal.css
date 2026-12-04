@@ -1,0 +1,5 @@
+/* The gold total above the tool shed (position set inline). */
+.gold-total {
+  position: absolute;
+  line-height: 0;
+}
