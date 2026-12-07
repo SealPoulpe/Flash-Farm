@@ -42,7 +42,7 @@ const Block = ({ block }) => {
         />
       );
     default:
-      return <WeedPlant x={cellCenter(block.col)} y={block.y} stage={block.stage} />;
+      return <WeedPlant x={cellCenter(block.col)} y={block.y} stage={block.stage} variantKey={block.key} />;
   }
 };
 
