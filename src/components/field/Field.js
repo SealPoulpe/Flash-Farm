@@ -31,7 +31,7 @@ export const FIELD_LEFT_MARGIN = GRID_GAP + CELL + SHIPPING_MAN_GAP + SHIPPING_M
 const Block = ({ block }) => {
   switch (block.stage) {
     case STAGES.TURNIP:
-      return <Turnip x={cellCenter(block.col)} y={block.y} step={block.turnipStep} />;
+      return <Turnip x={cellCenter(block.col)} y={block.y} step={block.turnipStep} variantKey={block.key} />;
     case STAGES.GIANT:
       // Centred on its 2x2 area.
       return (
