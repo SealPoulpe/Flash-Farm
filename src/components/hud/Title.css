@@ -1,0 +1,9 @@
+/* The game's title, centred above the field (position set inline). */
+.title {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  line-height: 0;
+}

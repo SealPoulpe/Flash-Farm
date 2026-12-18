@@ -14,8 +14,8 @@ const FILL_STEPS = Math.round(RENT_PERIOD_MS / 1000); // One chunk per second
 
 // "Rent is due: N gold" and a bar that fills over RENT_PERIOD_MS from when the game
 // starts, then stays full. It fills in one chunk per second for a pixel feel.
-export const RentBar = ({ rent, left, width }) => (
-  <div className="rent" style={{ left: `${left}px`, width: `${width}px` }}>
+export const RentBar = ({ rent, left, top, width }) => (
+  <div className="rent" style={{ left: `${left}px`, top: `${top}px`, width: `${width}px` }}>
     <PixelText text={`Rent is due: ${rent} gold`} pixel={TEXT_PIXEL} />
     <div
       className="rent-bar"

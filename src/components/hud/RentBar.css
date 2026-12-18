@@ -1,7 +1,6 @@
 /* "Rent is due:" and its bar, above the field (position set inline). */
 .rent {
   position: absolute;
-  top: 0;
   line-height: 0;
   text-align: left;
 }
