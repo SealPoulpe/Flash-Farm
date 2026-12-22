@@ -1,0 +1,62 @@
+/* The crowd of spectators along the bottom of the board (position set inline). */
+.crowd {
+  position: absolute;
+  line-height: 0;
+}
+
+/* One spectator, standing with its feet at the bottom of the crowd. Bobs
+   gently in two steps, each at its own pace (delay and duration set inline). */
+.spectator {
+  position: absolute;
+  bottom: 0;
+  animation-name: spectator-bob;
+  animation-iteration-count: infinite;
+  animation-timing-function: steps(1, end);
+}
+
+.spectator.facing-left {
+  transform: scaleX(-1);
+}
+
+/* While cheering: hops up and down instead. */
+.spectator.cheering {
+  animation-name: spectator-hop;
+  animation-duration: 0.4s;
+  animation-timing-function: ease-out;
+}
+
+@keyframes spectator-bob {
+  50% {
+    translate: 0 -3px;
+  }
+}
+
+@keyframes spectator-hop {
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* A low wooden fence in front of the spectators' legs: two rails over posts. */
+.crowd-fence {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 15px;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 32px,
+    #7a4a22 32px 36px,
+    #5a3416 36px 38px
+  );
+}
+
+.crowd-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: #9a6230;
+  border-bottom: 2px solid #5a3416;
+}
